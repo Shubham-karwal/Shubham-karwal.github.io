@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubham kite portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Shubham Karwal, a software engineer. A 3D scroll story with an AI theme: a small robot flies a kite built like a neural network over a city of blocks, from sunset to night. Projects hang on a line and tilt in 3D, and the career path runs down the kite string. Orange, magenta and deep purple. Also: personal site, resume page, 3D scrolling website.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One evening over a city, a robot and a neural-network kite: orange sunset, magenta dusk, purple night. One palette in both themes. */
+:root{color-scheme:light;--ink:#2b0f33;--hot:#ffb33f;--mag:#d82c6e;--a:#ff8a55;--b:#ffd69b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#8c2560;color:#fff;font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;background:linear-gradient(var(--a),var(--b));overflow:hidden}
+#sun{position:absolute;left:50%;top:0;width:min(46vw,46svh);aspect-ratio:1;margin-left:calc(min(46vw,46svh)/-2);border-radius:50%;background:linear-gradient(#fff3c4,#ffc65c)}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+h1,h2,h3{font-family:'Chakra Petch','IBM Plex Sans',sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,66px)}h3{font-size:clamp(26px,3vw,36px)}p{margin:0;max-width:58ch}a{color:inherit}svg{display:block}
+section,header,footer{position:relative;z-index:1}.pad{padding-inline:max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--hot);color:var(--ink);font:700 16px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.acts{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#city{position:absolute;inset:0;width:100%;height:100%}.gl #far,.gl #mid,.gl .tank,.gl #nr,.gl #kite>svg,.gl .boy>svg{display:none}
+#kite canvas{position:absolute;left:-50px;top:-50px;width:300px;height:340px}#kite svg{width:200px;height:240px;overflow:visible}html:not(.gl) .g3{display:none}
+#kite{position:fixed;left:0;top:0;width:200px;height:240px;margin:-100px 0 0 -100px;z-index:5;pointer-events:none;will-change:transform}
+#cord{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#fff;color:var(--ink);border-radius:99px;padding:5px;box-shadow:0 8px 28px #2b0f3344;white-space:nowrap}
+nav a:not(.btn){padding:8px 13px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px}nav a[aria-current]{background:#fbe1ec}nav .btn{min-height:44px;font-size:16px;padding:0 18px}
+@media(max-width:700px){nav a:not(.btn):not(:first-child){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><svg id="stars" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"></svg><div id="sun"></div><canvas id="city"></canvas></div>
+<nav aria-label="Main"><a href="#top">Shubham</a><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#off">Off work</a><a href="https://github.com/Shubham-karwal">GitHub</a><a class="btn" href="#contact">Let's talk</a></nav>
+
+<style>
+#top{height:210svh;color:var(--ink)}#hs{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden}
+h1{position:absolute;left:0;right:0;top:clamp(72px,11svh,110px);font-size:min(19.5vw,31svh);line-height:.84;letter-spacing:-.045em}
+h1 span{display:block;width:max-content;will-change:transform}h1 span:first-child{margin-left:4.5vw}h1 span:last-child{margin-left:auto;margin-right:4.5vw;color:#fff}
+#say{position:absolute;left:max(5vw,18px);top:20svh;width:min(760px,74vw);font-size:clamp(42px,8vw,104px);opacity:0}
+.roofs{position:absolute;left:0;width:100%;bottom:0}
+.terr{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding-block:22px 26px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+.terr::before{content:"";position:absolute;left:0;right:0;top:-12px;height:14px;background:#4b1f52}
+.terr b{font-size:clamp(20px,2.4vw,27px);line-height:1.25;font-weight:700}.terr small{display:block;font-size:17px;font-weight:400}
+.boy{position:absolute;bottom:calc(100% + 11px);left:7vw;width:clamp(104px,14vw,176px)}.boy svg{overflow:visible}.boy canvas{display:block;width:100%}.tank{position:absolute;bottom:calc(100% + 11px);right:7vw;width:clamp(80px,11vw,140px)}
+</style>
+<header id="top"><div id="hs">
+  <h1><span id="n1">Shubham</span><span id="n2">Karwal</span></h1>
+  <h2 id="say" aria-hidden="true">I build apps, emails and small AI tools.</h2>
+  <svg class="roofs" id="far" viewBox="0 0 1600 340" preserveAspectRatio="xMidYMax slice" style="height:40svh;bottom:112px" aria-hidden="true"></svg>
+  <svg class="roofs" id="mid" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" style="height:27svh;bottom:96px" aria-hidden="true"></svg>
+  <div class="terr pad"><div class="boy" aria-hidden="true"><svg viewBox="0 0 100 130"></svg><canvas class="g3" width="400" height="520"></canvas></div><svg class="tank" viewBox="0 0 140 110" aria-hidden="true"><path d="M26 74V110M114 74V110M70 74V110" stroke="#4b1f52" stroke-width="8"/><rect x="12" y="68" width="116" height="9" fill="#4b1f52"/><path d="M20 68V24q0-14 50-14t50 14V68Z" fill="#7a2560"/><path d="M92 13q28 3 28 11V68H92Z" fill="#5a1c50"/><path d="M20 34H120M20 50H120" stroke="#2b0f33" stroke-width="3"/><rect x="54" y="2" width="32" height="11" rx="4" fill="#4b1f52"/></svg>
+    <b>Software Engineer at Bounteous India<small>I build apps, emails and small AI tools.</small></b><div class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="https://github.com/Shubham-karwal">GitHub</a></div></div>
+</div></header>
+
+<style>
+#about{background:#190b30;color:#fff;min-height:112svh;display:grid;align-content:center;gap:clamp(36px,6vw,72px);padding-block:120px 90px}
+#about h2{max-width:15ch}.ah{display:grid;grid-template-columns:1fr 1fr;gap:20px 5vw;align-items:center}.ah figure{margin:0}.ah canvas{width:100%;aspect-ratio:8/5;display:block}.ah figcaption{font-size:15px;text-align:center}html:not(.gl) .ah figure{display:none}#about .two{display:grid;grid-template-columns:1fr 1.5fr;gap:32px clamp(28px,7vw,110px)}
+#about dl{margin:0;display:grid;gap:0}#about dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:2px solid #ffffff2b}#about dt{font:800 21px/1.4 'Chakra Petch',sans-serif;color:var(--hot)}#about dd{margin:0}
+#about .lead{font-size:clamp(20px,2vw,24px);line-height:1.5}
+@media(max-width:760px){.ah{grid-template-columns:1fr}#about .two{grid-template-columns:1fr}#about dl div{grid-template-columns:104px 1fr}}
+</style>
+<section id="about" class="pad"><div class="ah"><h2>Good design should survive real life.</h2><figure><canvas id="net" width="880" height="550" role="img" aria-label="A turning 3D neural network with signals passing through it"></canvas><figcaption>A tiny neural network: signals pass from point to point and come out as an answer.</figcaption></figure></div>
+  <div class="two"><p class="lead">I take designs and make them work on every screen. I also like finding out what generative AI is useful for, and building small tools with it.</p>
+  <dl><div><dt>Web</dt><dd>HTML, CSS, JavaScript, Bootstrap</dd></div><div><dt>Apps</dt><dd>Flutter, Dart, Java</dd></div><div><dt>AI and data</dt><dd>Python, PyTorch, Transformers, LangChain, NumPy, Pandas, Matplotlib</dd></div><div><dt>Email</dt><dd>Salesforce Marketing Cloud, A/B testing</dd></div><div><dt>Design</dt><dd>Figma to code, 3D Slicer, Meshmixer</dd></div><div><dt>Certified</dt><dd>Google UX Design, Sep 2022. HackerRank JavaScript, Aug 2021.</dd></div></dl></div>
+</section>
+
+<style>
+#work{height:440svh}#ws{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+#ws .hd{position:absolute;left:0;right:0;top:clamp(76px,11svh,104px);display:flex;align-items:end;justify-content:space-between;gap:16px}#ws h2{font-size:clamp(32px,4.6vw,56px)}
+.arr{display:flex;gap:8px}.arr button{width:50px;padding:0;font-size:22px}
+#line{position:absolute;top:clamp(158px,24svh,220px);left:0;display:flex;gap:clamp(24px,4vw,56px);padding-inline:max(8vw,18px);will-change:transform}
+#line>svg{position:absolute;left:0;top:-14px;height:60px;overflow:visible}
+.card{flex:none;width:min(470px,82vw);background:#fff;color:var(--ink);border-radius:6px 6px 14px 14px;overflow:visible;position:relative;transform:perspective(1100px) rotateY(calc(var(--ry,0)*1deg)) rotate(calc(var(--sw,0)*1deg + var(--r)));transform-origin:50% 0;box-shadow:0 18px 40px #2b0f3355;margin-top:14px}
+.card::before,.card::after{content:"";position:absolute;top:-20px;width:13px;height:38px;border-radius:4px;background:linear-gradient(90deg,#ffd08a 50%,#e0923a 50%);z-index:2}.card::before{left:14%}.card::after{right:14%}
+.card svg{width:100%;height:min(25svh,230px);border-radius:6px 6px 0 0;overflow:hidden}.card .t{padding:16px 24px 24px;display:grid;gap:6px}.card .m{font-weight:700;font-size:16px;color:#b01f58}.card h3{font-size:clamp(24px,2.3vw,30px)}.card .t p:last-child{font-size:17px;line-height:1.5}
+.flat{height:auto!important}.flat #ws{position:relative;height:auto;padding-bottom:60px}.flat #line{position:relative;overflow-x:auto;padding-block:30px;margin-top:0}
+</style>
+<section id="work"><div id="ws"><div class="hd pad"><h2>Fresh off the line</h2><div class="arr"><button class="btn" id="prev" type="button" aria-label="Previous project">←</button><button class="btn" id="next" type="button" aria-label="Next project">→</button></div></div><div id="line"></div></div></section>
+
+<style>
+#journey{padding-block:16svh 10svh}#journey h2{text-align:center;position:relative}
+#path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{min-height:58svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}.stop>div{padding-right:max(9vw,70px)}.stop:nth-child(odd)>div{grid-column:2;padding:0 0 0 max(9vw,70px)}
+.stop b{font-weight:700;color:var(--hot)}.stop h3{font-size:clamp(30px,3.9vw,50px);margin:4px 0 10px}
+@media(max-width:760px){.stop,.stop:nth-child(odd){grid-template-columns:1fr;min-height:46svh}.stop>div,.stop:nth-child(odd)>div{grid-column:1;padding:0 0 0 74px}#journey h2{text-align:left;padding-left:74px}}
+</style>
+<section id="journey" class="pad"><svg id="path" aria-hidden="true"></svg><h2>Following the string</h2><div id="stops"></div></section>
+
+<style>
+#off{padding-block:70px 0}#off .hd{margin-bottom:20px}#off p{margin-top:8px}
+#pano{overflow-x:auto;scrollbar-color:#ffb33f #0000}#pano svg{height:clamp(340px,56svh,480px);width:auto;max-width:none}
+#contact{min-height:100svh;padding-top:15svh;display:flex;flex-direction:column;overflow:clip}#contact .c{position:relative;z-index:2;max-width:760px}
+#contact h2{font-size:clamp(50px,9.4vw,124px)}#contact p{margin:16px 0 6px}#contact .em{font:700 clamp(20px,2.4vw,28px)/1.4 'IBM Plex Sans',sans-serif;margin:0 0 20px}
+#night{position:relative;margin-top:auto;height:38svh;min-height:230px}#night .boy{bottom:6%}.gl #night .boy{bottom:0}.gl footer{box-shadow:0 -12px 0 #4b1f52;margin-top:0}.gl #night{margin-bottom:12px}
+footer{background:var(--ink);padding-block:18px;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;font-weight:500;font-size:16px}
+</style>
+<section id="off"><div class="hd pad"><h2>Off work, one long photo</h2><p>I like panoramas, so here is one. Swipe or scroll it sideways.</p></div><div id="pano" tabindex="0" role="region" aria-label="Panorama of a rooftop at night with a camera, a guitar and cricket stumps"></div></section>
+<section id="contact"><div class="c pad"><h2>Let's talk.</h2><p>Got a question, an idea or a project? Send me an email.</p><p class="em"><a href="mailto:jobshubhk@gmail.com">jobshubhk@gmail.com</a><br><a href="https://github.com/Shubham-karwal">github.com/Shubham-karwal</a></p><div class="acts"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://github.com/Shubham-karwal">GitHub</a></div></div>
+  <div id="night"><svg class="roofs" id="nr" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" style="height:100%" aria-hidden="true"></svg><div class="boy" aria-hidden="true"><svg viewBox="0 0 100 130"></svg><canvas class="g3" width="400" height="520"></canvas></div></div></section>
+<footer class="pad"><span>Designed and built by Shubham Karwal</span><a href="https://github.com/Shubham-karwal">github.com/Shubham-karwal</a><span>Delhi, <span id="clock"></span></span></footer>
+
+<svg id="cord" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2"/></svg>
+<div id="kite" aria-hidden="true"><svg viewBox="-100 -100 200 240"><path d="M0 96L-20 130H20Z" fill="#ffb33f"/><path d="M0 96L20 130H0Z" fill="#e88f1c"/><path d="M0-98L90 0L0 98L-90 0Z" fill="#d82c6e"/><path d="M0-98L90 0L0 98Z" fill="#b01f58"/><path d="M0-98L36-59Q0-34-36-59Z" fill="#ffb33f"/><path d="M-90 0Q0-92 90 0" fill="none" stroke="#5a1c50" stroke-width="3"/><path d="M0-98V98" stroke="#5a1c50" stroke-width="3"/></svg><canvas class="g3" width="750" height="850"></canvas></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,F='font-family="IBM Plex Sans,sans-serif"';
+const rng=s=>()=>((s=Math.imul(s^(s>>>15),2246822519)+0x9e3779b9|0),((s^(s>>>13))>>>0)/4294967296);
+
+/* Rooftops: boxes with a shaded side, parapet, and a tank, stair room, dish or aerial on top */
+const roofs=(W,base,H,seed,c,sh,win,lit=.4)=>{const R=rng(seed);R();let x=-30,g='';while(x<W){const w=100+R()*130,h=H*(.45+R()*.55),y=base-h,k=R();
+  if(k<.28)g+=`<path d="M${x+18} ${y-14}V${y}M${x+52} ${y-14}V${y}" stroke="${sh}" stroke-width="5"/><rect x="${x+12}" y="${y-48}" width="46" height="36" rx="6" fill="${sh}"/><rect x="${x+27}" y="${y-54}" width="16" height="8" rx="3" fill="${c}"/>`;
+  else if(k<.52)g+=`<rect x="${x+w*.5}" y="${y-38}" width="${w*.36}" height="40" fill="${c}"/><rect x="${x+w*.72}" y="${y-38}" width="${w*.14}" height="40" fill="${sh}"/><rect x="${x+w*.5-4}" y="${y-43}" width="${w*.36+8}" height="7" fill="${sh}"/>`;
+  else if(k<.74)g+=`<path d="M${x+36} ${y}V${y-20}" stroke="${sh}" stroke-width="4"/><path d="M${x+18} ${y-44}a26 26 0 0 0 34 34Z" fill="${sh}"/><path d="M${x+35} ${y-27}l13-13" stroke="${sh}" stroke-width="3"/>`;
+  else g+=`<path d="M${x+w*.6} ${y}V${y-62}M${x+w*.6-16} ${y-56}h32M${x+w*.6-11} ${y-46}h22M${x+w*.6-7} ${y-36}h14" stroke="${sh}" stroke-width="3"/>`;
+  g+=`<rect x="${x}" y="${y}" width="${w+1}" height="${h+4}" fill="${c}"/><rect x="${x+w*.78}" y="${y}" width="${w*.22+1}" height="${h+4}" fill="${sh}"/><rect x="${x-4}" y="${y-5}" width="${w+8}" height="9" fill="${sh}"/>`;
+  if(win)for(let a=y+24;a<base-22;a+=38)for(let b=x+14;b<x+w*.7;b+=30)g+=`<rect x="${b}" y="${a}" width="15" height="21" rx="2" fill="${R()<lit?win:sh}"/>`;x+=w}return g};
+const dome=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M0-120V-98M-46-34C-62-66-30-84 0-104C30-84 62-66 46-34Z" stroke="${c}" stroke-width="4"/><rect x="-54" y="-36" width="108" height="12"/><rect x="-90" y="-24" width="180" height="90"/><path d="M-112-44C-122-60-108-70-100-80C-92-70-78-60-88-44ZM112-44C122-60 108-70 100-80C92-70 78-60 88-44Z"/><rect x="-110" y="-44" width="20" height="110"/><rect x="90" y="-44" width="20" height="110"/></g>`;
+$('#far').innerHTML=dome(1010,250,1.15,'#f0764f')+roofs(1600,342,110,5,'#f0764f','#e2654a');
+$('#mid').innerHTML=roofs(1600,302,170,21,'#a3325f','#862655','#ffcf7a',.3);
+$('#nr').innerHTML=roofs(1600,302,120,33,'#3f1d56','#321548','#ffcf7a',.45)+`<rect y="282" width="1600" height="20" fill="#2b0f33"/>`;
+$('#stars').innerHTML=(()=>{const R=rng(9);let g='';for(let i=0;i<130;i++)g+=`<circle cx="${(R()*1200).toFixed()}" cy="${(R()*620).toFixed()}" r="${(.7+R()*1.7).toFixed(1)}" fill="#fff" opacity="${(.4+R()*.6).toFixed(2)}"/>`;const n=[...Array(34)].map(()=>[R()*1200,R()*430]);n.forEach((a,i)=>n.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<135)g+=`<path d="M${a.map(v=>v.toFixed())}L${b.map(v=>v.toFixed())}" stroke="#ff9ccb" stroke-opacity=".28"/>`}));n.forEach(a=>g+=`<circle cx="${a[0].toFixed()}" cy="${a[1].toFixed()}" r="3" fill="#ffb33f" opacity=".75"/>`);return g})();
+$$('.boy svg').forEach(b=>b.innerHTML=`<path d="M36 82L33 128H45L50 94L56 128H68L64 82Z" fill="#8a3d7a"/><path d="M50 82H64L68 128H56L50 94Z" fill="#702f66"/><path d="M34 44Q50 36 66 44L68 88H32Z" fill="#fff"/><path d="M52 40Q60 40 66 44L68 88H54Z" fill="#f3d3e0"/><path d="M62 48L84 20" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M38 50L24 66L38 74" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="16" r="6" fill="#a8623c"/><circle cx="40" cy="75" r="5" fill="#a8623c"/><rect x="38" y="70" width="17" height="11" rx="3" fill="#ffb33f"/><rect x="46" y="32" width="9" height="11" fill="#a8623c"/><circle cx="51" cy="22" r="14" fill="#2b0f33"/><path d="M62 18q6 6 1 12l-5 2Z" fill="#a8623c"/>`);
+
+/* Projects on the clothesline */
+const bg=c=>`<rect x="-900" y="-900" width="2400" height="2200" fill="${c}"/>`;
+const A={
+ email:()=>bg('#ffb33f')+[['#7a2560',-11,150],['#2b0f33',0,300],['#e0455a',11,450]].map(([c,r,X],i)=>`<g transform="translate(${X} 185) rotate(${r})"><rect x="-68" y="-125" width="136" height="260" rx="8" fill="#fff"/><path d="M-68-117a8 8 0 0 1 8-8H60a8 8 0 0 1 8 8v30H-68Z" fill="${c}"/><circle cy="-40" r="26" fill="${c}" opacity=".25"/><rect x="-48" y="4" width="96" height="11" rx="5" fill="#2b0f33"/><rect x="-40" y="24" width="80" height="7" rx="3" fill="#e3cbd9"/><rect x="-44" y="38" width="88" height="7" rx="3" fill="#e3cbd9"/><rect x="-40" y="64" width="80" height="30" rx="6" fill="${c}"/><text y="85" text-anchor="middle" ${F} font-weight="700" font-size="15" fill="#fff">${['Open','Abrir','Öffnen'][i]}</text></g>`).join(''),
+ word:()=>bg('#7a2560')+`<rect x="196" y="22" width="208" height="380" rx="28" fill="#2b0f33"/><rect x="207" y="33" width="186" height="360" rx="18" fill="#fff"/><g ${F} fill="#2b0f33"><text x="226" y="70" font-size="18" font-weight="800">Wordora</text><rect x="224" y="90" width="152" height="140" rx="14" fill="#ffb33f"/><text x="300" y="150" text-anchor="middle" font-size="28" font-weight="850">candid</text><text x="300" y="182" text-anchor="middle" font-size="15">honest and direct</text></g>${['Easy','Medium','Hard'].map((t,i)=>`<rect x="224" y="${246+i*38}" width="152" height="31" rx="8" fill="${i?'#fbe6ef':'#e0455a'}"/><text x="300" y="${267+i*38}" text-anchor="middle" ${F} font-size="15" font-weight="650" fill="${i?'#2b0f33':'#fff'}">${t}</text>`).join('')}`,
+ plate:()=>bg('#2b0f33')+`<path d="M60 250Q300 250 540 250" stroke="#ffffff55" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><path d="M70 235C200 235 330 225 520 95" fill="none" stroke="#8d8a92" stroke-width="58" stroke-linecap="round"/><path d="M70 230C200 230 330 220 518 91" fill="none" stroke="#d9d7de" stroke-width="46" stroke-linecap="round"/>${[[90,230],[175,227],[262,215],[352,186],[436,142],[508,97]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#2b0f33"/><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="none" stroke="#fff" stroke-width="3"/>`).join('')}<path d="M500 250A210 210 0 0 0 462 158" fill="none" stroke="#ffb33f" stroke-width="6" stroke-linecap="round"/><text x="300" y="302" text-anchor="middle" ${F} font-size="19" font-weight="700" fill="#ffb33f">The model predicts this bend</text>`,
+ cold:()=>bg('#e0455a')+`<g ${F}><rect x="50" y="70" width="200" height="190" rx="14" fill="#2b0f33"/><g fill="#fff" font-size="17"><text x="70" y="106" font-weight="750" fill="#ffb33f">Tell it</text><text x="70" y="144">Who: a hiring lead</text><text x="70" y="176">Tone: friendly</text><text x="70" y="208">Goal: a short call</text></g><path d="M262 165H322M308 150L324 165L308 180" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="340" y="45" width="212" height="244" rx="10" fill="#fff"/><g fill="#2b0f33" font-size="16"><text x="360" y="84" font-weight="750">Hi Priya,</text>${[108,126,144,176,194].map((y,i)=>`<rect x="360" y="${y}" width="${[170,158,120,166,90][i]}" height="8" rx="4" fill="#e3cbd9"/>`).join('')}<text x="360" y="240">Could we talk this week?</text></g></g>`,
+ quant:()=>bg('#ffb33f')+`<g ${F} fill="#2b0f33"><text x="50" y="58" font-size="20" font-weight="750">Bits used to store one number</text>${[['FP32',32,'#2b0f33'],['INT8',8,'#e0455a'],['INT4',4,'#e0455a']].map(([t,b,c],i)=>`<text x="50" y="${126+i*78}" font-size="20" font-weight="700">${t}</text><rect x="124" y="${94+i*78}" width="${b*11.6}" height="48" rx="6" fill="${c}"/><text x="${136+b*11.6}" y="${127+i*78}" font-size="26" font-weight="850">${b}</text>`).join('')}</g>`};
+
+const P=[['email','Current work, Salesforce Marketing Cloud','One design, many readers','I build emails that change their logo, colours, language and links depending on who receives them, and set up tests to see which subject line works better.'],
+ ['word','Wordora, an Android app','Words in three levels','A vocabulary app for competitive exams, built in Flutter. You start with easy words, then move to medium and hard.'],
+ ['plate','Gravitaz Automation, machine learning','Bending metal to fit a patient','Metal plates that hold broken bones must be bent to fit. This system predicts the right angle and pressure, so the bending can be automated.'],
+ ['cold','Cold email generator, LangChain','First emails that sound human','Tell it who you are writing to and the tone you want. It writes a personal first email in small steps, which keeps it on topic.'],
+ ['quant','Smaller language models, research','Same model, less memory','I tested storing AI models with fewer bits and removing parts they barely use. They ran faster and lost very little accuracy.']];
+const line=$('#line');line.innerHTML='<svg><path fill="none" stroke="#fff" stroke-width="3"/></svg>'+P.map((p,i)=>`<article class="card" style="--r:${[-1.2,1,-.7,1.3,-1][i]}deg"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[p[0]]()}</svg><div class="t"><p class="m">${p[1]}</p><h3>${p[2]}</h3><p>${p[3]}</p></div></article>`).join('');
+const cards=$$('.card'),K=$('#work');if(calm)K.classList.add('flat');
+
+/* Journey */
+const S=[['2018 to 2022','B.Tech in Information Technology','Galgotias College of Engineering and Technology, Greater Noida.'],['Aug 2022 to May 2023','First job, at Algoworks','Software trainee in Noida. I turned Figma designs into websites that work on phones, tablets and laptops.'],['2024 to 2026','M.Tech in Computer Science','USICT, GGSIPU, Dwarka. This is where I got into generative AI and language models.'],['Jun to Jul 2025','AI intern at Gravitaz Automation','A start-up backed by the Technology Innovation Hub at IIT Delhi. I worked on a machine that bends bone plates automatically.'],['Now','Software Engineer at Bounteous India','I build and test emails in Salesforce Marketing Cloud.']];
+$('#stops').innerHTML=S.map(s=>`<article class="stop"><div><b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
+
+/* Panorama */
+$('#pano').innerHTML=`<svg viewBox="0 0 2400 440" ${F} fill="#fff">${roofs(2400,442,150,51,'#3f1d56','#321548','#ffcf7a',.4)}<circle cx="2120" cy="80" r="42" fill="#fff3c4"/><circle cx="2138" cy="70" r="37" fill="#2a1649"/><rect y="384" width="2400" height="60" fill="#2b0f33"/><rect y="376" width="2400" height="12" fill="#5a2a62"/>
+ <g transform="translate(200 376)"><path d="M0-120L-44 0M0-120V0M0-120L44 0" stroke="#ffb33f" stroke-width="8" stroke-linecap="round"/><rect x="-52" y="-186" width="104" height="68" rx="10" fill="#fff"/><rect x="-22" y="-198" width="44" height="16" rx="4" fill="#fff"/><circle cy="-152" r="25" fill="#2b0f33"/><circle cy="-152" r="15" fill="#d82c6e"/><circle cx="-5" cy="-157" r="5" fill="#fff"/></g><text x="290" y="96" font-size="38" font-weight="800">Photography</text><text x="290" y="130" font-size="23">2nd place, inter-college</text><text x="290" y="159" font-size="23">panorama competition, 2022</text>
+ <g transform="translate(1000 376) rotate(13)"><path d="M0-150C40-150 38-118 32-102C62-84 58 0 0 0S-62-84-32-102C-38-118-40-150 0-150Z" fill="#ffb33f"/><path d="M0-150C40-150 38-118 32-102C62-84 58 0 0 0Z" fill="#e88f1c"/><circle cy="-88" r="18" fill="#2b0f33"/><rect x="-8" y="-282" width="16" height="190" fill="#7a2560"/><rect x="-15" y="-312" width="30" height="36" rx="5" fill="#d82c6e"/><rect x="-22" y="-42" width="44" height="8" rx="3" fill="#2b0f33"/><path d="M-3-300V-40M3-300V-40" stroke="#fff" stroke-width="1.5"/></g><text x="1130" y="96" font-size="38" font-weight="800">Music</text><text x="1130" y="130" font-size="23">Trained in guitar, harmonium and tabla</text>
+ <g transform="translate(1720 376)"><path d="M-30 0V-124M0 0V-124M30 0V-124" stroke="#ffd08a" stroke-width="11" stroke-linecap="round"/><path d="M-32-131H-2M2-131H32" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(96 0) rotate(20)"><path d="M-17-122h34V0q-17 8-34 0Z" fill="#ffe2b8"/><rect x="-6" y="-178" width="12" height="60" rx="5" fill="#d82c6e"/></g><circle cx="-84" cy="-17" r="17" fill="#e0455a"/><path d="M-95-28l22 22" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/></g><text x="1640" y="96" font-size="38" font-weight="800">Sport</text><text x="1640" y="130" font-size="23">Cricket and tennis, with</text><text x="1640" y="159" font-size="23">several tournaments played</text></svg>`;
+
+
+/* 3D: a city behind the page, and a kite, a robot and a network drawn into their own small canvases.
+   If WebGL or the library is missing, the flat drawings stay in place. */
+let gl=null;const mouse={x:0,y:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1},{passive:true});
+const make3D=()=>{const X=window.THREE,V=(x,y,z=0)=>new X.Vector3(x,y,z),cityC=$('#city');
+ const R1=new X.WebGLRenderer({canvas:cityC,alpha:true,antialias:true}),R2=new X.WebGLRenderer({alpha:true,antialias:true});R2.setPixelRatio(1);R2.setSize(900,900,false);
+ /* city: every building merged into one shape */
+ const sc=new X.Scene(),cam=new X.PerspectiveCamera(45,1,.5,260);sc.fog=new X.Fog(0xffd69b,35,190);
+ const tc=document.createElement('canvas');tc.width=tc.height=256;const q=tc.getContext('2d'),R=rng(12);q.fillStyle='#000';q.fillRect(0,0,256,256);for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(R()<.42){q.fillStyle=['#ffc46b','#ffdf9e','#ff8fb8'][R()*3|0];q.fillRect(a*32+9,b*32+7,14,18)}
+ const tex=new X.CanvasTexture(tc);tex.wrapS=tex.wrapT=X.RepeatWrapping;tex.anisotropy=4;
+ const P_=[],N_=[],U_=[],C_=[],col=new X.Color(),quad=(p,n,w,h,c,k)=>{for(const i of[0,1,2,0,2,3]){P_.push(...p[i]);N_.push(...n);const u=[[0,0],[w,0],[w,h],[0,h]][i];U_.push(k?u[0]/16:0,k?u[1]/16:0);C_.push(c.r,c.g,c.b)}};
+ const box=(x,z,w,d,y0,h,c,k)=>{const a=x-w/2,b=x+w/2,e=z-d/2,f=z+d/2,t=y0+h;quad([[a,y0,f],[b,y0,f],[b,t,f],[a,t,f]],[0,0,1],w,h,c,k);quad([[b,y0,f],[b,y0,e],[b,t,e],[b,t,f]],[1,0,0],d,h,c,k);quad([[a,y0,e],[a,y0,f],[a,t,f],[a,t,e]],[-1,0,0],d,h,c,k);quad([[a,t,f],[b,t,f],[b,t,e],[a,t,e]],[0,1,0],w,d,c,0)};
+ const pal=['#7a2560','#8f2f68','#5e2163','#a3405f','#4d1f5c'];
+ for(let z=44;z>-330;z-=9)for(let i=0;i<13;i++)for(const sd of[-1,1]){const x=sd*(10+i*8.4+R()*1.4),w=5.4+R()*1.8,d=5.6+R()*1.8,h=i<2?2.5+R()*5:3.5+R()*8+(R()<.12?7:0);col.set(pal[R()*5|0]);const c=col.clone();box(x,z,w,d,0,h,c,1);c.multiplyScalar(.8);const k=R();
+  if(k<.3)box(x+w*.2,z,w*.36,d*.4,h,1.3,c,0);else if(k<.5){box(x-w*.2,z,1.5,1.5,h+.7,1.3,c,0);box(x-w*.2,z,.3,.3,h,.8,c,0)}else if(k<.68){box(x,z,.13,.13,h,3,c,0);box(x,z,1.3,.1,h+2.5,.1,c,0);box(x,z,.9,.1,h+2,.1,c,0)}}
+ const bg=new X.BufferGeometry();for(const[k,a,m]of[['position',P_,3],['normal',N_,3],['uv',U_,2],['color',C_,3]])bg.setAttribute(k,new X.Float32BufferAttribute(a,m));
+ const bm=new X.MeshLambertMaterial({vertexColors:true,emissive:0xffffff,emissiveMap:tex});sc.add(new X.Mesh(bg,bm));
+ const gr=new X.Mesh(new X.PlaneGeometry(500,700),new X.MeshLambertMaterial({color:0x3a1548}));gr.rotation.x=-Math.PI/2;gr.position.set(0,-.02,-130);sc.add(gr);
+ const hemi=new X.HemisphereLight(0xffd0a8,0x5a2068,1),sunL=new X.DirectionalLight(0xffb070,.9);sunL.position.set(-30,26,-20);sc.add(hemi,sunL);
+ // light packets running along the streets and over the roofs
+ const pn=90,pk=new X.InstancedMesh(new X.BoxGeometry(.28,.28,2.6),new X.MeshBasicMaterial({color:0xffc14d}),pn),pd=[...Array(pn)].map((_,i)=>({x:i<40?(R()-.5)*8:(R()<.5?-1:1)*(5+R()*80),y:i<40?.3:11+R()*9,v:(R()<.5?-1:1)*(9+R()*16),o:R()*330})),mt=new X.Matrix4();pk.frustumCulled=false;sc.add(pk);
+ /* shared helpers for the small pieces */
+ const lights=s=>{const k=new X.DirectionalLight(0xffffff,.85),f=new X.DirectionalLight(0xff9ccb,.5);k.position.set(-3,5,7);f.position.set(6,-2,3);s.add(k,f,new X.AmbientLight(0xffffff,.42))};
+ const ph=(c,e=0,o={})=>new X.MeshPhongMaterial({color:c,emissive:e,shininess:60,...o});
+ const rod=(a,b,rad,m)=>{const d=b.clone().sub(a),k=new X.Mesh(new X.CylinderGeometry(rad,rad,d.length(),12),m);k.position.copy(a).add(b).multiplyScalar(.5);k.quaternion.setFromUnitVectors(V(0,1),d.normalize());return k};
+ const ball=(p,rad,m)=>{const k=new X.Mesh(new X.SphereGeometry(rad,20,14),m);k.position.copy(p);return k};
+ const net=(layers,rad,er,np,mats)=>{const g=new X.Group(),ed=[];layers.forEach((L,i)=>{L.forEach((a,j)=>{g.add(ball(a,rad,mats[(i+j)%2]));if(layers[i+1])layers[i+1].forEach(b=>{ed.push([a,b]);g.add(rod(a,b,er,mats[2]))})})});
+  const pm=new X.MeshBasicMaterial({color:0xffffff}),ps=[...Array(np)].map((_,i)=>{const k=ball(V(0,0),rad*.42,pm);g.add(k);return{k,o:i/np*3,e:ed[(i*7)%ed.length],n:-1}});
+  g.tick=t=>ps.forEach((p,i)=>{const u=t*.9+p.o,n=Math.floor(u);if(n!==p.n){p.n=n;p.e=ed[(n*13+i*7)%ed.length]}p.k.position.lerpVectors(p.e[0],p.e[1],u-n)});return g};
+ /* kite: layers of 1, 2, 3, 4, 3, 2, 1 points make the diamond */
+ const ks_=new X.Scene();lights(ks_);const kc=new X.PerspectiveCamera(2*Math.atan(170/620)*57.2958,300/340,50,1400);kc.position.set(0,-20,620);
+ const bow=(x,y)=>V(x,y,24-x*x*.0052-y*y*.0012),KL=[1,2,3,4,3,2,1].map((n,i)=>[...Array(n)].map((_,j)=>bow((j-(n-1)/2)*50*(n>3?.98:1),94-i*31.3)));
+ const kg=new X.Group(),kn=net(KL,6.4,1.15,9,[ph(0xffb33f,0x7a3d00),ph(0xffffff,0x553344),ph(0xffd3e4,0x5a2040)]);kg.add(kn);
+ const tri=(a,b,c,m)=>{const g=new X.BufferGeometry().setFromPoints([a,b,c]);g.computeVertexNormals();return new X.Mesh(g,m)},pan=c=>ph(c,0x3a0a22,{side:X.DoubleSide,transparent:true,opacity:.86,shininess:20}),T0=bow(0,99),T1=bow(86,0),T2=bow(0,-99),T3=bow(-86,0),TC=V(0,0,20);for(const v of[T0,T1,T2,T3])v.z-=7;
+ kg.add(tri(T0,T3,TC,pan(0xe83e7f)),tri(T0,TC,T1,pan(0xc42565)),tri(T3,T2,TC,pan(0xb51f5c)),tri(TC,T2,T1,pan(0x8d1650)));const rim=ph(0xffb33f,0x5a2c00);[[T0,T1],[T1,T2],[T2,T3],[T3,T0]].forEach(e=>kg.add(rod(e[0],e[1],2.6,rim)));
+ const tail=[...Array(5)].map((_,i)=>{const k=new X.Mesh(new X.BoxGeometry(13-i*1.6,13-i*1.6,13-i*1.6),ph([0xffb33f,0xffffff,0xe83e7f][i%3],0x331122));kg.add(k);return k});ks_.add(kg);
+ /* robot */
+ const rs=new X.Scene();lights(rs);const rc=new X.OrthographicCamera(-50,50,65,-65,-200,200),rb=new X.Group();rs.add(rb);
+ const rbox=(w,h,d,rr,m,x,y,z)=>{const a=w/2-2,b=h/2-2,c=Math.min(rr,a,b),p=new X.Shape();p.moveTo(-a+c,-b);p.lineTo(a-c,-b);p.quadraticCurveTo(a,-b,a,-b+c);p.lineTo(a,b-c);p.quadraticCurveTo(a,b,a-c,b);p.lineTo(-a+c,b);p.quadraticCurveTo(-a,b,-a,b-c);p.lineTo(-a,-b+c);p.quadraticCurveTo(-a,-b,-a+c,-b);const g=new X.ExtrudeGeometry(p,{depth:d-4,bevelThickness:2,bevelSize:2,bevelSegments:4,curveSegments:10});g.translate(0,0,-(d-4)/2);const k=new X.Mesh(g,m);k.position.set(x,y,z);return k};
+ const wh=ph(0xf6eefc,0x1a1024),mg=ph(0xd82c6e,0x3a0a20),pl=ph(0x2b0f33,0x120518),ye=new X.MeshBasicMaterial({color:0xffc14d}),hd=new X.Group();
+ rb.add(rbox(34,34,24,9,wh,-6,-14,0),rbox(18,12,3,4,pl,-6,-12,12),rod(V(-14,-30),V(-14,-56),4.6,pl),rod(V(3,-30),V(3,-56),4.6,pl),rbox(15,10,21,4,mg,-14,-60,3),rbox(15,10,21,4,mg,3,-60,3),ball(V(-25,-4),6.5,mg),ball(V(13,-4),6.5,mg));
+ const lts=[-11,-6,-1].map(x=>{const k=ball(V(x,-12,14),1.7,ye);rb.add(k);return k});
+ rb.add(rod(V(-25,-4),V(-33,-20,8),4,wh),rod(V(-33,-20,8),V(-22,-28,18),4,wh),ball(V(-33,-20,8),4.6,wh));const reel=new X.Mesh(new X.CylinderGeometry(6,6,15,18),ph(0xffb33f,0x4a2400));reel.rotation.z=Math.PI/2;reel.position.set(-18,-29,20);rb.add(reel);
+ const HP=V(36,43,8);rb.add(rod(V(13,-4),V(25,14,5),4,wh),rod(V(25,14,5),HP,4,wh),ball(V(25,14,5),4.6,wh),ball(HP,6,mg));
+ hd.position.set(-6,20,0);hd.add(rbox(42,30,28,11,wh,0,0,0),rbox(33,19,4,8,pl,0,-1,14),rod(V(0,14),V(0,26),1.5,pl),ball(V(0,28),3.6,ye));for(const x of[-22,22]){const e=new X.Mesh(new X.CylinderGeometry(6,6,5,20),mg);e.rotation.z=Math.PI/2;e.position.x=x;hd.add(e)}const eyes=[-7.5,7.5].map(x=>{const k=ball(V(x,0,16.5),3.7,ye);hd.add(k);return k});rb.add(hd,rod(V(-6,2),V(-6,8),6,pl));
+ /* about network */
+ const as=new X.Scene();lights(as);const ac=new X.PerspectiveCamera(32,880/550,10,900);ac.position.z=330;const ring=(n,x,r)=>[...Array(n)].map((_,i)=>V(x,Math.cos(i/n*6.283+.4)*r,Math.sin(i/n*6.283+.4)*r)),an=net([ring(4,-112,42),ring(6,-38,64),ring(6,38,64),ring(3,112,34)],8,.75,16,[ph(0xffb33f,0x6a3400),ph(0xe83e7f,0x4a0a28),ph(0xb79ae0,0x3a2460)]);as.add(an);
+ const put=(s,c,to,w,h)=>{R2.setViewport(0,0,w,h);R2.render(s,c);const x=to.getContext('2d');x.clearRect(0,0,to.width,to.height);x.drawImage(R2.domElement,0,900-h,w,h,0,0,to.width,to.height)};
+ const kcv=$('#kite canvas'),bots=$$('.boy canvas'),ncv=$('#net'),on=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width};let hx=0,hy=0,far=0;
+ const size=()=>{const w=document.documentElement.clientWidth,h=innerHeight;R1.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R1.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const fogC=new X.Color();
+ return{size,hand:[.86,.17],draw(t,pr,hor,night,b){const live=calm?0:1;hx+=(mouse.x-hx)*.06;hy+=(mouse.y-hy)*.06;
+  if(hor<1.35){cam.position.set(Math.sin(pr*9)*2.2+hx*1.4,10.5,52-pr*170);cam.rotation.set(Math.atan((hor-.5)*2*Math.tan(22.5/57.2958)),-hx*.05,0);fogC.setStyle(b);sc.fog.color.copy(fogC);bm.emissiveIntensity=.25+night*.85;hemi.intensity=1.02-night*.5;sunL.intensity=.95-night*.8;
+   pd.forEach((p,i)=>{let z=(p.o+t*live*p.v)%330;if(z<0)z+=330;mt.makeTranslation(p.x,p.y,50-z);pk.setMatrixAt(i,mt)});pk.instanceMatrix.needsUpdate=true;R1.render(sc,cam);cityC.style.visibility=''}else cityC.style.visibility='hidden';
+  kg.rotation.set(.12+Math.sin(t*.8)*.14*live,Math.sin(t*.62)*.62*live+hx*.25-(live?0:.4),0);kn.tick(t);tail.forEach((k,i)=>{k.position.set(Math.sin(t*2-i*.7)*(3+i*3)*live,-114-i*16,8-i*3);k.rotation.set(t*live+i,t*live*.7+i,0)});put(ks_,kc,kcv,750,850);
+  bots.forEach(c=>{if(!on(c))return;rb.rotation.y=.28+Math.sin(t*.7)*.1*live;rb.position.y=0;hd.rotation.set(hy*.3,hx*.6-.1,Math.sin(t*1.1)*.05*live);const bl=(t%4.2)<.13&&live?.12:1;eyes.forEach(e=>e.scale.y=1.25*bl);lts.forEach((l,i)=>l.scale.setScalar(.65+.55*Math.max(0,Math.sin(t*3-i*.9))));put(rs,rc,c,400,520);const v=HP.clone().applyEuler(rb.rotation);this.hand=[.5+v.x/100,.5-v.y/130]});
+  if(on(ncv)){an.rotation.set(.18+hy*.3,Math.sin(t*.35)*.5*live+hx*.5+.35,0);an.tick(t);put(as,ac,ncv,880,550)}}}};
+if(window.THREE){try{gl=make3D();document.documentElement.classList.add('gl')}catch(e){gl=null}}
+
+/* The evening: sky colour, sun, kite and string all follow the scroll */
+const kite=$('#kite'),cord=$('#cord path'),sky=$('#sky'),sun=$('#sun'),stars=$('#stars'),top_=$('#top'),J=$('#journey'),path=$('#path'),boys=$$('.boy');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a+(b-a)*t,cm=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(mix(v,hex(b)[i],t)))})`;
+let W=1,H=1,small=false,keys=[],JT=0,JH=1,jw=0,sway=0,ls=scrollY,run=0;
+// Where the string hangs at a given height in the journey
+const wx=y=>{const u=y/JH;return small?40+Math.sin(u*Math.PI*8)*12:W/2+Math.sin(u*Math.PI*6)*Math.min(46,W*.04)};
+const measure=()=>{if(gl)gl.size();W=document.documentElement.clientWidth;H=innerHeight;small=W<=760;const o=s=>$(s).offsetTop,h=s=>$(s).offsetHeight;JT=J.offsetTop;JH=J.offsetHeight;const s=v=>Math.min(W,H)*v/200;
+ // scroll, sky top, sky bottom, sun height, stars, kite x, y, size, tilt
+ const hero=small?[.66,.52,s(.52)]:W<1000?[.72,.6,s(.33)]:[.925,.3,s(.24)];
+ keys=[[0,'#ff8a55','#ffd69b',.3,0,...hero,14,.68],[h('#top')-H,'#f7744f','#ffc583',.5,0,small?.62:.8,small?.6:W<1000?.56:.45,s(small?.5:.48),4,.7],[o('#about'),'#a62a5c','#c4454f',.9,0,.945,.11,s(.1),18,.8],[o('#work')-H*.3,'#a62a5c','#c4454f',1.05,0,.92,.9,s(.13),18,.9],[o('#work')+K.offsetHeight-H,'#7d2360','#b03a56',1.1,.1,.92,.9,s(.13),18,.9],[JT-H*.1,'#4a1f63','#8d305f',1.1,.4,wx(H*.32)/W,.42,s(small?.13:.17),6,1.03],[JT+JH-H*.75,'#26144a','#5c2760',1.1,.9,wx(JH-H*.33)/W,.42,s(small?.13:.17),6,1.03],[o('#off')-H*.1,'#1a1040','#4a2158',1.1,1,.94,.2,s(.1),18,1.4],[o('#contact')-H*.1,'#120b2c','#3a1c52',1.1,1,small?.76:.8,small?.6:.36,s(small?.3:.4),12,.72]].sort((a,b)=>a[0]-b[0]);
+ let d='';for(let y=H*.18;y<=JH;y+=14)d+=(d?'L':'M')+wx(y).toFixed(1)+' '+y;path.innerHTML=`<clipPath id="cp"><rect width="${W}" height="0"/></clipPath><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/><path d="${d}" fill="none" stroke="#ffb33f" stroke-width="3" clip-path="url(#cp)"/>`;
+ // the clothesline sags between the cards
+ const Lw=line.scrollWidth;let q='M0 0';cards.forEach(c=>{const a=c.offsetLeft+c.offsetWidth*.15,b=c.offsetLeft+c.offsetWidth*.85;q+=`Q${a-30} 14 ${a} 14Q${(a+b)/2} 26 ${b} 14`});line.querySelector('svg').style.width=Lw+'px';line.querySelector('svg path').setAttribute('d',q+`Q${Lw-20} 12 ${Lw} 0`);frame()};
+const frame=()=>{if(!keys.length)return;const y=scrollY;let i=0;while(i<keys.length-2&&y>=keys[i+1][0])i++;const a=keys[i],b=keys[i+1],t=Math.max(0,Math.min(1,(y-a[0])/Math.max(1,b[0]-a[0]))),e=t*t*(3-2*t),m=k=>mix(a[k],b[k],e);
+ sky.style.setProperty('--a',cm(a[1],b[1],t));sky.style.setProperty('--b',cm(a[2],b[2],t));sun.style.transform=`translateY(${m(3)*H}px)`;stars.style.opacity=m(4);
+ const inJ=y>=JT-H*.1&&y<=JT+JH-H*.75,T=performance.now()/1000,bob=calm?0:1;let kx=inJ?wx(y+H*.42-JT):m(5)*W,ky=m(6)*H+Math.sin(T*1.3)*7*bob,ks=m(7),kr=m(8)+Math.sin(T*.9)*4*bob;kx+=inJ?0:Math.sin(T*.7)*9*bob;
+ kite.style.transform=`translate(${kx}px,${ky}px) rotate(${kr}deg) scale(${ks})`;
+ const cp=path.querySelector('#cp rect');if(cp)cp.setAttribute('height',Math.max(0,y+H*.42-JT));
+ if(gl)gl.draw(T,y/Math.max(1,document.body.scrollHeight-H),m(9),m(4),cm(a[2],b[2],t));
+ // string from the kite to whichever hand is on screen
+ let hand=null;boys.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<H+60&&r.width)hand=gl?[r.left+r.width*gl.hand[0],r.top+r.height*gl.hand[1]]:[r.left+r.width*.86,r.top+r.height*.12]});
+ if(hand){const x0=kx,y0=ky+40*ks;cord.setAttribute('d',`M${x0} ${y0}Q${mix(x0,hand[0],.45)} ${Math.max(y0,hand[1])-Math.abs(y0-hand[1])*.12+20} ${hand[0]} ${hand[1]}`);cord.style.opacity=.9}else cord.style.opacity=0;
+ // name slides apart, headline comes in
+ if(!calm&&y<H*2){const p=Math.max(0,Math.min(1,y/(top_.offsetHeight-H))),o=Math.max(0,Math.min(1,(p-.05)/.6));$('#n1').style.transform=`translateX(${-o*98}vw)`;$('#n2').style.transform=`translateX(${o*98}vw)`;$('#say').style.opacity=Math.max(0,Math.min(1,(p-.38)/.25));$('#say').style.transform=`translateY(${(1-Math.min(1,p/.65))*50}px)`;$('#far').style.transform=`translateY(${(1-p)*26}px)`;$('#mid').style.transform=`translateY(${(1-p)*52}px)`}
+ // clothesline
+ const v=y-ls;ls=y;sway+=(Math.max(-7,Math.min(7,v*.12))-sway)*.12;if(!calm){const p=Math.max(0,Math.min(1,(y-K.offsetTop)/(K.offsetHeight-H)));line.style.transform=`translateX(${-p*Math.max(0,line.scrollWidth-W)}px)`;line.style.setProperty('--sw',(sway+Math.sin(T*1.1)*.5).toFixed(2));if(Math.abs(y-K.offsetTop-K.offsetHeight/2)<K.offsetHeight)cards.forEach(c=>c.style.setProperty('--ry',(Math.max(-1,Math.min(1,(c.offsetLeft+c.offsetWidth/2-p*Math.max(0,line.scrollWidth-W)-W/2)/W))*-34).toFixed(1)))}};
+const loop=()=>{frame();run=requestAnimationFrame(loop)};if(calm){addEventListener('scroll',frame,{passive:true})}else loop();
+const sz=new ResizeObserver(measure);sz.observe(document.body);addEventListener('resize',measure);
+const at=()=>{const p=(scrollY-K.offsetTop)/(K.offsetHeight-H)*(line.scrollWidth-W);let b=0,m=1e9;cards.forEach((c,i)=>{const d=Math.abs(goal(i)-p);if(d<m){m=d;b=i}});return b},goal=i=>Math.max(0,Math.min(line.scrollWidth-W,cards[i].offsetLeft+cards[i].offsetWidth/2-W/2));
+const hop=d=>{const i=Math.max(0,Math.min(cards.length-1,(calm?hop.i||0:at())+d));hop.i=i;if(calm)line.scrollTo({left:goal(i)});else scrollTo({top:K.offsetTop+goal(i)/(line.scrollWidth-W)*(K.offsetHeight-H),behavior:'smooth'})};$('#prev').onclick=()=>hop(-1);$('#next').onclick=()=>hop(1);
+
+const links=$$('nav a[href^="#"]:not(.btn)'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});['top','about','work','journey','off','contact'].forEach(i=>spy.observe(document.getElementById(i)));
+$('#copy').onclick=async e=>{let ok=true;try{await navigator.clipboard.writeText('jobshubhk@gmail.com')}catch{ok=false}e.target.textContent=ok?'Copied':'Select it above to copy';setTimeout(()=>e.target.textContent='Copy email',2200)};
+const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});clock();setInterval(clock,20000);
+}
+</script>
+</body>
+</html>
